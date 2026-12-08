@@ -7,6 +7,7 @@ import {
   SetNumberOfCameras,
   SetNotSupported,
   SetPermissionDenied,
+  CameraType,
 } from './types';
 import { Container, Wrapper, Canvas, Cam, ErrorMsg } from './styles';
 
@@ -97,6 +98,14 @@ export const Camera = React.forwardRef<unknown, CameraProps>(
       getNumberOfCameras: () => {
         return numberOfCameras;
       },
+      stop: () => {
+        if (stream) {
+          stream.getTracks().forEach(track => {
+            track.stop();
+          });
+        }
+        setStream(null);
+      }
     }));
 
     useEffect(() => {
@@ -145,7 +154,7 @@ export const Camera = React.forwardRef<unknown, CameraProps>(
       </Container>
     );
   },
-);
+) as CameraType;
 
 Camera.displayName = 'Camera';
 
